@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Intelligent Tourism System</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>🌍 Travel Planner</h1>
+        </div>
+        <div class="a11y-bar">
+            <button id="speakBtn" class="icon-btn" title="Speak Selection" aria-label="Speak Selection">🔊</button>
+            <button id="toggleDarkMode" class="icon-btn" title="Toggle Dark Mode">🌙</button>
+            <button id="increaseText" class="icon-btn" title="Increase Text Size">A+</button>
+            <button id="decreaseText" class="icon-btn" title="Decrease Text Size">A-</button>
+            <button id="toggleContrast" class="icon-btn" title="High Contrast">🏁</button>
+            <a href="admin.html" id="adminLink" class="icon-btn hidden" title="Admin Panel" style="font-size: 0.9rem; width: auto; padding: 0 1rem;">Admin</a>
+            <button id="logoutBtn" class="icon-btn" title="Logout" style="margin-left:1rem; border-color:transparent; color:red;">🚪</button>
+        </div>
+
+    </header>
+
+    <main class="dashboard-container">
+        <div id="welcomeMessage" class="mt-2">
+            <h2>Hello, <span id="userName">Traveler</span>! 👋</h2>
+            <p>Where would you like to go today?</p>
+        </div>
+
+        <nav class="tabs mt-2">
+            <button id="tabRecommend" class="tab-btn active">Smart Recommendation</button>
+            <button id="tabSearch" class="tab-btn">Search Places</button>
+        </nav>
+
+        <!-- Tab 1: Recommendation Content -->
+        <section id="recommendSection" class="tab-content">
+            <div class="q-container">
+                <h3 class="text-center">Find Your Perfect Destination</h3>
+                <p class="text-center mt-2">Answer a few questions and let our AI help you</p>
+
+                <form id="recommendForm" class="mt-2">
+                    <!-- Q1: Climate -->
+                    <div class="q-set">
+                        <label>Preferred Climate</label>
+                        <div class="q-options">
+                            <div class="q-option">
+                                <input type="radio" name="climate" id="warm" value="warm" checked>
+                                <label for="warm">☀️ Warm / Tropical</label>
+                            </div>
+                            <div class="q-option">
+                                <input type="radio" name="climate" id="cold" value="cold">
+                                <label for="cold">❄️ Cold / Snowy</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q2: Budget -->
+                    <div class="q-set">
+                        <label>Travel Budget</label>
+                        <div class="q-options">
+                            <div class="q-option">
+                                <input type="radio" name="budget" id="low" value="low">
+                                <label for="low">💰 Low Cost</label>
+                            </div>
+                            <div class="q-option">
+                                <input type="radio" name="budget" id="medium" value="medium" checked>
+                                <label for="medium">💵 Medium</label>
+                            </div>
+                            <div class="q-option">
+                                <input type="radio" name="budget" id="high" value="high">
+                                <label for="high">💎 High/Luxury</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q3: Travel Type -->
+                    <div class="q-set">
+                        <label>Travel Style</label>
+                        <div class="q-options">
+                            <div class="q-option">
+                                <input type="radio" name="type" id="adventure" value="adventure" checked>
+                                <label for="adventure">🧗 Adventure</label>
+                            </div>
+                            <div class="q-option">
+                                <input type="radio" name="type" id="relaxation" value="relaxation">
+                                <label for="relaxation">🏖️ Relaxation</label>
+                            </div>
+                            <div class="q-option">
+                                <input type="radio" name="type" id="religious" value="religious">
+                                <label for="religious">🕍 Religious</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="margin-top:1rem;">Get Recommendations</button>
+                </form>
+            </div>
+
+            <div id="recommendResults" class="mt-2 text-center">
+                <!-- Results Container -->
+                <div id="recommendationCards" class="places-grid mt-2" style="margin-top: 2rem;"></div>
+            </div>
+        </section>
+
+        <!-- Tab 2: Manual Search Content -->
+        <section id="searchSection" class="tab-content hidden">
+            <div class="q-container">
+                <div class="form-group">
+                    <label for="searchInput">Search Destinations</label>
+                    <input type="text" id="searchInput" placeholder="Search by name, city, or country...">
+                </div>
+            </div>
+            <div id="searchResults" class="places-grid mt-2">
+                <!-- Results Grid -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Details Modal -->
+    <div id="detailsModal" class="hidden" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:200; display:flex; align-items:center; justify-content:center; padding: 2rem;">
+        <div id="detailsModalContent" style="background:var(--card-bg); max-width:800px; width:100%; border-radius:16px; padding:2rem; position:relative; max-height: 90vh; overflow-y: auto;">
+            <button id="closeModal" style="position:absolute; top:1rem; right:1rem; font-size:1.5rem; background:none; color:var(--text-color);">✖</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

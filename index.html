@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Tourism System - Login</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>🌍 Intelligent Tourism System</h1>
+        </div>
+        <div class="a11y-bar">
+            <button id="toggleDarkMode" class="icon-btn" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">🌙</button>
+            <button id="increaseText" class="icon-btn" title="Increase Text Size" aria-label="Increase Text Size">A+</button>
+            <button id="decreaseText" class="icon-btn" title="Decrease Text Size" aria-label="Decrease Text Size">A-</button>
+            <button id="toggleContrast" class="icon-btn" title="High Contrast" aria-label="Toggle High Contrast">🏁</button>
+        </div>
+    </header>
+
+    <main class="auth-container">
+        <!-- Login Form -->
+        <div id="loginSection">
+            <h2 class="text-center">Welcome Back</h2>
+            <p class="text-center mt-2">Sign in to discover your next adventure</p>
+            <form id="loginForm" class="mt-2">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn-primary">Sign In</button>
+            </form>
+            <p class="text-center mt-2">
+                Don't have an account? <button id="toRegister" style="background:none; color:var(--primary-color); padding:0; font-weight:bold;">Register</button>
+            </p>
+        </div>
+
+        <!-- Register Form -->
+        <div id="registerSection" class="hidden">
+            <h2 class="text-center">Create Account</h2>
+            <p class="text-center mt-2">Join us and explore the world intelligently</p>
+            <form id="registerForm" class="mt-2">
+                <div class="form-group">
+                    <label for="regFirstName">First Name</label>
+                    <input type="text" id="regFirstName" required>
+                </div>
+                <div class="form-group">
+                    <label for="regLastName">Last Name</label>
+                    <input type="text" id="regLastName" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email Address</label>
+                    <input type="email" id="regEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" required>
+                </div>
+                <button type="submit" class="btn-primary">Create Account</button>
+            </form>
+            <p class="text-center mt-2">
+                Already have an account? <button id="toLogin" style="background:none; color:var(--primary-color); padding:0; font-weight:bold;">Sign In</button>
+            </p>
+        </div>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script>
+        // Inline A11y persistence for the landing page
+        const body = document.body;
+        
+        const loadA11y = () => {
+            if (localStorage.getItem('dark-mode') === 'true') body.classList.add('dark-mode');
+            if (localStorage.getItem('high-contrast') === 'true') body.classList.add('high-contrast');
+            if (localStorage.getItem('large-text') === 'true') body.classList.add('large-text');
+        };
+
+        const toggleA11y = (key, className) => {
+            const isActive = body.classList.toggle(className);
+            localStorage.setItem(key, isActive);
+        };
+
+        document.getElementById('toggleDarkMode').onclick = () => toggleA11y('dark-mode', 'dark-mode');
+        document.getElementById('toggleContrast').onclick = () => toggleA11y('high-contrast', 'high-contrast');
+        
+        document.getElementById('increaseText').onclick = () => {
+            body.classList.add('large-text');
+            localStorage.setItem('large-text', 'true');
+        };
+
+        document.getElementById('decreaseText').onclick = () => {
+            body.classList.remove('large-text');
+            localStorage.setItem('large-text', 'false');
+        };
+
+        loadA11y();
+    </script>
+</body>
+</html>

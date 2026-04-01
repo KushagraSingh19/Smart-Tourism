@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Intelligent Tourism System</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        th { background: var(--primary-color); color: white; }
+        .btn-delete { background: #ef4444; color: white; padding: 0.4rem 0.8rem; border-radius: 4px; }
+        .btn-delete:hover { background: #dc2626; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>🛡️ Admin Control Panel</h1>
+        </div>
+        <div class="a11y-bar">
+            <button id="resetDataBtn" class="icon-btn" title="Reset to Defaults" style="font-size: 0.9rem; width: auto; padding: 0 1rem; border-color: orange; color: orange;">Reset Data</button>
+            <a href="dashboard.html" class="icon-btn" title="Back to Dashboard" style="font-size: 0.9rem; width: auto; padding: 0 1rem;">User Dashboard</a>
+            <button id="logoutBtn" class="icon-btn" title="Logout" style="color:red;">🚪</button>
+        </div>
+
+    </header>
+
+    <main class="dashboard-container">
+        <div class="admin-grid">
+            <!-- Add Place Form -->
+            <section class="q-container" style="margin:0;">
+                <h3 style="margin-bottom:1.5rem;">Add New Destination</h3>
+                <form id="addPlaceForm">
+                    <div class="form-group">
+                        <label>Place Name</label>
+                        <input type="text" id="pName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" id="pCity" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Country</label>
+                        <input type="text" id="pCountry" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Image URL</label>
+                        <input type="text" id="pImage" placeholder="https://..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description (Short)</label>
+                        <input type="text" id="pDesc" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Itinerary (Day by Day)</label>
+                        <textarea id="pItinerary" rows="4" style="width:100%; padding:0.8rem; border-radius:8px; border:1px solid var(--border-color); background:var(--bg-color); color:var(--text-color); font-family:inherit;" placeholder="Day 1: ...&#10;Day 2: ..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Climate</label>
+                        <select id="pClimate">
+                            <option value="warm">Warm</option>
+                            <option value="cold">Cold</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Budget</label>
+                        <select id="pBudget">
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Travel Type</label>
+                        <select id="pType">
+                            <option value="adventure">Adventure</option>
+                            <option value="relaxation">Relaxation</option>
+                            <option value="religious">Religious</option>
+                            <option value="nature">Nature</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">Add Destination</button>
+                </form>
+            </section>
+
+            <!-- Places List -->
+            <section>
+                <h3>Current Destinations</h3>
+                <div style="overflow-x: auto; margin-top:1rem;">
+                    <table id="adminTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Location</th>
+                                <th>Type</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminListBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
